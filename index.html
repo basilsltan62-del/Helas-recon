@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HELLAS RECON · Team DexLab 2 · NASA Space Apps 2026</title>
+<meta name="description" content="Land here. Drive there. Here is why. A decision map for Hellas Planitia on Mars, built on NASA data: pressure, radiation, ice, slope, rover routes and a go/review/no-go sheet, with the source, law and check behind every number. Team DexLab 2 · NASA Space Apps 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HELLAS RECON · A decision map for Hellas, Mars">
+<meta property="og:description" content="Land here. Drive there. Here is why. Built on NASA MOLA, THEMIS, CTX, SWIM and RAD data. Team DexLab 2 · NASA Space Apps 2026.">
+<meta property="og:image" content="https://basilsltan62-del.github.io/Helas-recon/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://basilsltan62-del.github.io/Helas-recon/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#091B3F">
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face{font-family:Tektur;font-weight:700;font-display:swap;src:url(assets/fonts/tektur-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-2BFF}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-2BFF}
+:root{--bg:#060f26;--navy:#091B3F;--card:#0f2550;--card2:#0c1e44;--ln:#24447f;--tx:#eef3fb;--mut:#a9b8d3;--y:#FFCA3C;--b:#5ab0ff;--g:#58d68d;--r:#ff7a6b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.6 Inter,system-ui,sans-serif}
+html[lang=ar] body{font-family:Plex,Inter,system-ui,sans-serif;font-size:18px}
+html[lang=en] .L-ar,html[lang=ar] .L-en{display:none!important}
+a{color:var(--b)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:#060f26e8;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff12}
+header .wrap{display:flex;align-items:center;gap:16px;height:62px}
+header img{height:30px}
+header .nm{font:700 18px Tektur;letter-spacing:1px}
+header nav{display:flex;gap:18px;margin-inline-start:auto}
+header nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+header nav a:hover{color:var(--y)}
+.lg{display:flex;border:1px solid var(--ln);border-radius:30px;padding:3px;background:var(--card2)}
+.lg button{background:none;border:0;color:var(--mut);font:600 14px Inter,Plex;padding:5px 13px;border-radius:30px;cursor:pointer}
+.lg button.on{background:var(--y);color:var(--navy)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 900px 600px at 80% 0%,#1d3f8a 0%,#0b2152 40%,var(--bg) 75%)}
+.hero .wrap{padding-top:58px;padding-bottom:40px}
+.kick{color:var(--y);font:600 14px Inter;letter-spacing:2.5px;text-transform:uppercase}
+html[lang=ar] .kick{font:700 16px Plex;letter-spacing:0}
+h1{font:700 clamp(46px,8vw,92px)/1 Tektur;margin:14px 0 10px;background:linear-gradient(180deg,#fff 30%,#bcd3ff);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;display:inline-block}
+.tag{font:600 clamp(22px,3vw,32px)/1.3 Inter;color:var(--y);margin:6px 0 14px}
+html[lang=ar] .tag{font-family:Plex;font-weight:700}
+.lead{max-width:780px;color:#d3ddf0;font-size:19px;margin:0}
+.team{margin-top:16px;color:var(--mut)}.team b{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:38px 0 10px}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--ln);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .vis{display:block;position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.card .vis img,.card .vis video{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font:700 22px Inter;margin:0}
+html[lang=ar] .card h2{font-family:Plex}
+.card p{margin:0;color:#c9d5ec;font-size:16px}
+.card .sm{color:var(--mut);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:var(--navy);font:700 17px Inter,Plex;text-decoration:none;border-radius:12px;padding:12px 18px;margin-top:auto;border:0;cursor:pointer}
+html[lang=ar] .btn{font-family:Plex}
+.btn.ghost{background:transparent;color:var(--y);border:1px solid var(--y)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.btns .btn{margin-top:0;flex:1}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,#0008,#0000 60%);border:0;cursor:pointer;width:100%}
+.play span{width:74px;height:74px;border-radius:50%;background:var(--y);color:var(--navy);font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px #ffca3c33}
+.rl{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px}
+.rl a{color:#dfe8fa;text-decoration:none;display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid #ffffff14;border-radius:10px;background:#ffffff06}
+.rl a:hover{border-color:var(--y)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:30px 0 50px}
+.num{border-inline-start:4px solid var(--y);padding:6px 16px}
+.num b{display:block;font:700 34px Tektur;color:var(--y);direction:ltr;text-align:start}
+html[dir=rtl] .num b{text-align:right}
+.num span{color:#c9d5ec;font-size:15px}
+section.res{padding:20px 0 50px;border-top:1px solid #ffffff10}
+section.res h2.sec{font:700 32px Tektur;margin:30px 0 6px}
+html[lang=ar] section.res h2.sec{font-family:Plex}
+.sub{color:var(--mut);margin:0 0 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:var(--card2);border:1px solid var(--ln);border-radius:18px;padding:20px 22px}
+.box h3{margin:0 0 10px;font:700 20px Inter;color:#fff}
+html[lang=ar] .box h3{font-family:Plex}
+.box p,.box li{color:#cfdaee;font-size:16px}
+.box ul,.box ol{padding-inline-start:22px;margin:8px 0 0}
+.box li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid #ffffff14;padding:9px 8px;text-align:start;vertical-align:top}
+th{color:var(--y);font-weight:600}
+.eq{font:italic 17px 'Times New Roman',serif;color:#ffe9b5;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.note{border-inline-start:4px solid var(--y);padding:8px 14px;background:#ffca3c10;border-radius:6px;color:#e9eef8;margin-top:12px}
+.refs li{font-size:14.5px;direction:ltr;text-align:left;overflow-wrap:anywhere}.refs a{word-break:break-all}
+.refs{direction:ltr}
+footer{border-top:1px solid #ffffff12;padding:26px 0 40px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.grid2>*,.cards>*{min-width:0}
+@media (max-width:920px){.eq{white-space:normal;word-break:break-word}.box{padding:16px}.cards,.nums,.grid2{grid-template-columns:1fr}header nav{display:none}.lg{margin-inline-start:auto}.hero .wrap{padding-top:34px}}
+.vt{display:flex;gap:6px;margin-bottom:4px}.vt button{flex:1;background:#ffffff08;border:1px solid var(--ln);color:var(--mut);font:600 14px Inter,Plex;padding:7px 8px;border-radius:10px;cursor:pointer}.vt button.on{background:var(--y);color:var(--navy);border-color:var(--y)}.yt img{width:100%;height:100%;object-fit:cover}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.hero{background:radial-gradient(ellipse 900px 600px at 80% 0%,#6a2c1c 0%,#2a1d3d 42%,var(--bg) 78%)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="assets/logo.png" alt="DexLab"><span class="nm">HELLAS RECON</span>
+<nav><a href="#start"><span class="L-en">Start</span><span class="L-ar">ابدأ</span></a><a href="#film"><span class="L-en">Videos</span><span class="L-ar">الفيديو</span></a><a href="#resources"><span class="L-en">Resources</span><span class="L-ar">الموارد</span></a></nav>
+<div class="lg"><button data-l="en">EN</button><button data-l="ar">ع</button></div></div></header>
+
+<div class="hero"><div class="wrap">
+<div class="kick"><span class="L-en">NASA Space Apps Challenge 2026 · Challenge: Interplanetary Survival Guide: Martian Map</span><span class="L-ar">تحدي ناسا Space Apps 2026 · التحدي: Interplanetary Survival Guide: Martian Map</span></div>
+<h1>HELLAS RECON</h1>
+<p class="tag"><span class="L-en">Land here. Drive there. Here is why.</span><span class="L-ar">اهبط هنا. انطلق إلى هناك. وهذا هو السبب.</span></p>
+<p class="lead"><span class="L-en">A decision map for Hellas Planitia, the deepest basin on Mars, built on NASA data. Click a point, connect two points or outline an area, and get go, review or no-go, with the source, the law and the check behind every number.</span><span class="L-ar">خريطة قرار لحوض هيلاس، أعمق حوض على المريخ، مبنية على بيانات ناسا. انقر نقطة أو اربط نقطتين أو حدّد منطقة، فتحصل على: انطلق أو راجِع أو توقّف، مع المصدر والقانون والتحقق وراء كل رقم.</span></p>
+<div class="team"><b><span class="L-en">Team DexLab 2</span><span class="L-ar">فريق DexLab 2</span></b> · <span class="L-en">Jazan, Saudi Arabia · team 24</span><span class="L-ar">جازان، المملكة العربية السعودية · الفريق 24</span></div>
+
+<div class="cards" id="start">
+ <div class="card"><a class="vis" data-href="app/"><img class="L-en" src="assets/tool_en.jpg" alt="HELLAS RECON tool"><img class="L-ar" src="assets/tool_ar.jpg" alt="أداة HELLAS RECON"></a>
+  <div class="bd"><h2><span class="L-en">1 · Open the tool</span><span class="L-ar">1 · افتح الأداة</span></h2>
+  <p><span class="L-en">Click a point for pressure, radiation, ice, slope, life and comms; connect two points for a rover route; read the decision sheet. 2D map and 3D terrain.</span><span class="L-ar">انقر نقطة لتعرف الضغط والإشعاع والجليد والميل والحياة والاتصال؛ واربط نقطتين لطريق العربة؛ واقرأ ورقة القرار. خريطة ثنائية الأبعاد ومجسّم ثلاثي الأبعاد.</span></p>
+  <p class="sm"><span class="L-en">Best on a computer · about 14 MB, a few seconds to load</span><span class="L-ar">الأفضل على حاسوب · نحو 14 ميغابايت، تحتاج بضع ثوانٍ لتفتح</span></p>
+  <div class="btns"><a class="btn" data-href="app/">▶ <span class="L-en">Open the tool</span><span class="L-ar">افتح الأداة</span></a><a class="btn ghost" data-href="app/" data-q="demo=1">🎯 <span class="L-en">Guided demo</span><span class="L-ar">عرض موجّه</span></a></div></div></div>
+
+ <div class="card" id="film"><div class="vis yt"><img id="ytimg" alt=""><iframe id="ytf" title="HELLAS RECON video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen hidden></iframe><button class="play" id="pl" aria-label="Play"><span>▶</span></button></div>
+  <div class="bd"><div class="vt"><button data-v="KCaB7Q8mnkQ" class="on"><span class="L-en">30-s overview</span><span class="L-ar">نظرة في 30 ثانية</span></button><button data-v="f6loJSur7hI"><span class="L-en">5-min walkthrough</span><span class="L-ar">شرح كامل في 5 دقائق</span></button></div>
+  <h2><span class="L-en">2 · Watch the videos</span><span class="L-ar">2 · شاهد الفيديو</span></h2>
+  <p><span class="L-en">The official 30-second video, and a full five-minute walkthrough of the tool.</span><span class="L-ar">الفيديو الرسمي في 30 ثانية، وشرح كامل للأداة في خمس دقائق.</span></p>
+  <div class="btns"><a class="btn ghost" id="ytl" href="https://youtu.be/KCaB7Q8mnkQ" target="_blank">▶ YouTube</a><a class="btn ghost" data-href="presentation.html">🎞 <span class="L-en">Animated presentation</span><span class="L-ar">العرض المتحرك</span></a></div></div></div>
+
+ <div class="card"><div class="bd">
+  <h2><span class="L-en">3 · Resources</span><span class="L-ar">3 · الموارد</span></h2>
+  <p><span class="L-en">Everything behind the tool, in one place.</span><span class="L-ar">كل ما وراء الأداة، في مكان واحد.</span></p>
+  <ul class="rl">
+   <li><a href="#slides">📄 <span class="L-en">7-slide deck · user guide (PDF)</span><span class="L-ar">الشرائح السبع · دليل الاستخدام (PDF)</span></a></li>
+   <li><a href="#data">🛰 <span class="L-en">NASA data we used</span><span class="L-ar">بيانات ناسا المستخدمة</span></a></li>
+   <li><a href="#method">∑ <span class="L-en">How it works</span><span class="L-ar">كيف تعمل</span></a></li>
+   <li><a href="#validation">✔ <span class="L-en">Checks against real measurements</span><span class="L-ar">التحقق مقابل القياسات الحقيقية</span></a></li>
+   <li><a href="#impact">◎ <span class="L-en">Impact · limits · next steps</span><span class="L-ar">الأثر · الحدود · الخطوات التالية</span></a></li>
+   <li><a href="#team">👥 <span class="L-en">Team · code · use of AI · references</span><span class="L-ar">الفريق · الكود · الذكاء الاصطناعي · المراجع</span></a></li>
+  </ul>
+  <a class="btn" href="#resources" style="margin-top:12px">📚 <span class="L-en">See resources</span><span class="L-ar">اعرض الموارد</span></a></div></div>
+</div>
+
+<div class="nums">
+ <div class="num"><b>1,004 Pa</b><span class="L-en">air pressure at Base A (−5,531 m): 1.65× the Martian datum; pure liquid water possible from 0 to 7 °C</span><span class="L-ar">ضغط الهواء عند القاعدة A (−5531 م): 1.65 ضعف المرجع المريخي؛ الماء النقي يمكن أن يكون سائلاً بين 0 و7 °م</span></div>
+ <div class="num"><b>198 µGy/day</b><span class="L-en">surface radiation at Base A: 6% below what Curiosity measures at Gale</span><span class="L-ar">الإشعاع السطحي عند القاعدة A: أقل بـ 6% مما تقيسه Curiosity في غيل</span></div>
+ <div class="num"><b>6.3 km · 18 sols</b><span class="L-en">rover route to the science target: 11.6 kWh, 0.9 expected obstacles, plus a safer alternative</span><span class="L-ar">طريق العربة إلى الهدف العلمي: 11.6 كيلوواط ساعة، و0.9 عائق متوقع، مع بديل أكثر أماناً</span></div>
+</div>
+</div></div>
+
+<section class="res" id="resources"><div class="wrap">
+<h2 class="sec"><span class="L-en">Resources</span><span class="L-ar">الموارد</span></h2>
+<p class="sub"><span class="L-en">The problem, the data, the method and the checks behind every number.</span><span class="L-ar">المشكلة والبيانات والطريقة والتحقق وراء كل رقم.</span></p>
+
+<div class="grid2">
+ <div class="box"><h3><span class="L-en">The problem</span><span class="L-ar">المشكلة</span></h3>
+  <p><span class="L-en">Hellas Planitia lies about 7 km below the Martian datum: the thickest air and the lowest surface radiation on Mars, which makes it a strong candidate for landing and living. But the evidence is scattered across six instruments, each with its own resolution, coverage and format, and no lander has ever measured pressure or radiation there. A mission designer has to be six specialists at once.</span><span class="L-ar">يقع حوض هيلاس على عمق نحو 7 كم تحت المرجع المريخي: أكثف هواء وأقل إشعاع على سطح المريخ، ما يجعله مرشحاً قوياً للهبوط والعيش. لكن الأدلة موزعة على ستة أجهزة، لكلٍّ دقته وتغطيته وصيغته، ولم تقِس أي مركبة هابطة الضغط أو الإشعاع هناك. على مصمم البعثة أن يكون ستة متخصصين في آن واحد.</span></p></div>
+ <div class="box" id="slides"><h3><span class="L-en">Slides and user guide</span><span class="L-ar">الشرائح ودليل الاستخدام</span></h3>
+  <p><span class="L-en">The 7-slide deck, and a step-by-step user guide with screenshots.</span><span class="L-ar">الشرائح السبع، ودليل استخدام خطوة بخطوة مع صور الشاشة.</span></p>
+  <div class="btns" style="margin-top:12px"><a class="btn" href="slides/HELLAS_RECON_7_slides_EN.pdf" target="_blank">📄 <span class="L-en">Slides · English</span><span class="L-ar">الشرائح · إنكليزي</span></a><a class="btn ghost" href="slides/HELLAS_RECON_7_slides_AR.pdf" target="_blank">📄 <span class="L-en">Slides · Arabic</span><span class="L-ar">الشرائح · عربي</span></a></div>
+  <div class="btns" style="margin-top:10px"><a class="btn" href="guide/HELLAS_RECON_User_Guide_EN.pdf" target="_blank">📘 <span class="L-en">User guide · English</span><span class="L-ar">الدليل · إنكليزي</span></a><a class="btn ghost" href="guide/HELLAS_RECON_User_Guide_AR.pdf" target="_blank">📘 <span class="L-en">User guide · Arabic</span><span class="L-ar">الدليل · عربي</span></a></div></div>
+</div>
+
+<div class="box" id="data" style="margin-top:22px"><h3><span class="L-en">NASA data we used</span><span class="L-ar">بيانات ناسا المستخدمة</span></h3>
+<table><tr><th><span class="L-en">Dataset</span><span class="L-ar">البيانات</span></th><th><span class="L-en">Mission · instrument</span><span class="L-ar">البعثة · الجهاز</span></th><th><span class="L-en">Used for</span><span class="L-ar">استُخدمت في</span></th></tr>
+<tr><td><a href="https://astrogeology.usgs.gov/search/map/mars_mgs_mola_mex_hrsc_blended_dem_global_200m" target="_blank">MOLA + HRSC blended elevation</a> · 200 m [1]</td><td>Mars Global Surveyor · MOLA (+ ESA Mars Express · HRSC)</td><td><span class="L-en">elevation, slope, pressure, radiation, routes, 3D</span><span class="L-ar">الارتفاع، الميل، الضغط، الإشعاع، المسارات، المجسم</span></td></tr>
+<tr><td><a href="https://doi.org/10.1029/2006JE002735" target="_blank">THEMIS thermal inertia</a> · 100 m [2]</td><td>Mars Odyssey · THEMIS</td><td><span class="L-en">rocks, sand, rover obstacles, soil</span><span class="L-ar">الصخور، الرمل، عوائق العربة، التربة</span></td></tr>
+<tr><td><a href="https://murray-lab.caltech.edu/CTX/" target="_blank">CTX image mosaic</a> · 5 m [3]</td><td>Mars Reconnaissance Orbiter · CTX</td><td><span class="L-en">the surface under every layer, in 2D and 3D</span><span class="L-ar">السطح تحت كل طبقة، في 2D و3D</span></td></tr>
+<tr><td><a href="https://doi.org/10.1038/s41550-020-01290-z" target="_blank">SWIM buried-ice maps</a> [4]</td><td><span class="L-en">NASA-funded · neutron, thermal and radar data</span><span class="L-ar">بتمويل ناسا · بيانات النيوترونات والحرارة والرادار</span></td><td><span class="L-en">buried ice as a resource</span><span class="L-ar">الجليد المدفون كمورد</span></td></tr>
+<tr><td><a href="https://doi.org/10.1126/science.1244797" target="_blank">RAD surface dose</a> [5][6]</td><td>Curiosity · RAD</td><td><span class="L-en">calibrates radiation at any point</span><span class="L-ar">تعاير الإشعاع عند أي نقطة</span></td></tr>
+<tr><td><a href="https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/MARS/mars_lander.html" target="_blank">Lander pressure records</a> [8]</td><td>Curiosity · InSight · Perseverance · Phoenix · Pathfinder</td><td><span class="L-en">the check on our pressure model</span><span class="L-ar">التحقق من نموذج الضغط لدينا</span></td></tr>
+<tr><td><a href="https://doi.org/10.3133/sim3292" target="_blank">USGS SIM 3292 geologic map</a> · 1:20M [9]</td><td>USGS · Viking, MGS, MRO, Odyssey</td><td><span class="L-en">geologic units, magnetite indicator</span><span class="L-ar">الوحدات الجيولوجية، مؤشر الماغنتيت</span></td></tr>
+<tr><td><span class="L-en">Partner data</span><span class="L-ar">بيانات شريكة</span></td><td>ESA Mars Express · OMEGA (Ody et al. 2012); OMEGA + CRISM (Carter et al. 2013)</td><td><span class="L-en">minerals and hydrated minerals, where covered (about 15% of the area)</span><span class="L-ar">المعادن والمعادن المائية حيث تتوفر التغطية (نحو 15% من المنطقة)</span></td></tr></table>
+<p class="note"><span class="L-en">Where no instrument has looked, the map is hatched grey, never coloured by guess.</span><span class="L-ar">حيث لم ينظر أي جهاز تظهر الخريطة مخططة بالرمادي، ولا تُلوَّن بالتخمين.</span></p></div>
+
+<div class="grid2" style="margin-top:22px">
+ <div class="box" id="method"><h3><span class="L-en">How it works</span><span class="L-ar">كيف تعمل</span></h3>
+  <ol><li><span class="L-en">All layers are resampled onto one grid over Hellas.</span><span class="L-ar">كل الطبقات على شبكة واحدة فوق هيلاس.</span></li>
+  <li><span class="L-en">Every value carries a passport: spacecraft, instrument, product, resolution, law, check and confidence.</span><span class="L-ar">كل قيمة تحمل جواز سفر: المركبة، الجهاز، المنتج، الدقة، القانون، التحقق، والثقة.</span></li>
+  <li><span class="L-en">Physical laws turn the data into engineering numbers; 2,000 Monte Carlo runs give each one an uncertainty.</span><span class="L-ar">القوانين الفيزيائية تحوّل البيانات إلى أرقام هندسية، و2000 محاكاة مونت كارلو تعطي كلاً منها عدم يقين.</span></li>
+  <li><span class="L-en">Each line becomes green, yellow or red, and the sheet gives go, review or no-go.</span><span class="L-ar">كل سطر يصبح أخضر أو أصفر أو أحمر، وتعطي الورقة: انطلق أو راجِع أو توقّف.</span></li></ol>
+  <table style="margin-top:10px">
+  <tr><td><span class="L-en">Pressure from elevation</span><span class="L-ar">الضغط من الارتفاع</span></td><td class="eq">P = 610 · e<sup>−h/11.1 km</sup></td></tr>
+  <tr><td><span class="L-en">Liquid-water window</span><span class="L-ar">نافذة الماء السائل</span></td><td class="eq">P ≥ 611.657 Pa</td></tr>
+  <tr><td><span class="L-en">Air column (shield)</span><span class="L-ar">عمود الهواء (الدرع)</span></td><td class="eq">σ = P / g</td></tr>
+  <tr><td><span class="L-en">Radiation dose</span><span class="L-ar">جرعة الإشعاع</span></td><td class="eq">D = D<sub>Gale</sub> + κ (P − P<sub>Gale</sub>)</td></tr>
+  <tr><td><span class="L-en">Rover energy (A* routing)</span><span class="L-ar">طاقة العربة (مسارات A*)</span></td><td class="eq">E = m g d (C<sub>rr</sub> cos θ + sin θ) / η</td></tr></table></div>
+ <div class="box" id="validation"><h3><span class="L-en">Checks against real measurements</span><span class="L-ar">التحقق مقابل القياسات الحقيقية</span></h3>
+  <p><span class="L-en">Our pressure model vs five NASA landers (pascals):</span><span class="L-ar">نموذج الضغط لدينا مقابل خمس مركبات هابطة لناسا (باسكال):</span></p>
+  <table><tr><th><span class="L-en">Lander</span><span class="L-ar">المركبة</span></th><th><span class="L-en">Model</span><span class="L-ar">النموذج</span></th><th><span class="L-en">Measured mean (range)</span><span class="L-ar">المتوسط المقيس (المدى)</span></th><th></th></tr>
+  <tr><td>Curiosity</td><td>915</td><td>817 (674–934)</td><td>+12% ✅</td></tr>
+  <tr><td>InSight</td><td>772</td><td>716 (611–798)</td><td>+8% ✅</td></tr>
+  <tr><td>Perseverance</td><td>769</td><td>710 (594–809)</td><td>+8% ✅</td></tr>
+  <tr><td>Phoenix</td><td>885</td><td>785 (748–837)</td><td>+13% ⚠</td></tr>
+  <tr><td>Pathfinder</td><td>850</td><td>679 (656–717)</td><td>+25% ⚠</td></tr></table>
+  <p class="note"><span class="L-en">The model reads 8–13% high at four landers and falls inside the measured range at three. Phoenix and Pathfinder recorded only part of a year (summer). No lander has measured Hellas, so there pressure stays a model: 1,004 Pa, 90% range 914–1,093 Pa. Also checked: boiling point at 1,000 Pa, 7.0 °C vs 6.97 °C in steam tables. Radiation at Gale equals RAD by construction: a calibration, not an independent check.</span><span class="L-ar">يقرأ النموذج أعلى بـ 8–13% عند أربع مركبات، ويقع داخل المدى المقيس عند ثلاث. Phoenix وPathfinder سجّلتا جزءاً من السنة فقط (الصيف). لم تقِس أي مركبة هيلاس، فيبقى الضغط هناك نموذجاً: 1004 باسكال، بمدى 90% بين 914 و1093. وتحققنا أيضاً من درجة الغليان عند 1000 باسكال: 7.0 °م مقابل 6.97 °م في جداول البخار. والإشعاع في غيل يساوي RAD بالبناء: معايرة لا تحقق مستقل.</span></p>
+  <div class="btns" style="margin-top:12px"><a class="btn ghost" href="validation/lander_pressure_check.csv" download>⬇ <span class="L-en">Lander check data (CSV)</span><span class="L-ar">بيانات التحقق (CSV)</span></a></div></div>
+</div>
+
+<div class="grid2" style="margin-top:22px" id="impact">
+ <div class="box"><h3><span class="L-en">Impact and next steps</span><span class="L-ar">الأثر والخطوات التالية</span></h3>
+  <ul><li><span class="L-en"><b>Mission designers:</b> an auditable first look at any site in Hellas, every number with its source, law, check and confidence.</span><span class="L-ar"><b>مصممو البعثات:</b> نظرة أولى قابلة للتدقيق على أي موقع في هيلاس، وكل رقم بمصدره وقانونه وتحققه وثقته.</span></li>
+  <li><span class="L-en"><b>Students and teachers:</b> real NASA data in Arabic and English, every term explained on click.</span><span class="L-ar"><b>الطلاب والمعلمون:</b> بيانات ناسا الحقيقية بالعربية والإنكليزية، وكل مصطلح يُشرح بنقرة.</span></li>
+  <li><span class="L-en"><b>Next:</b> finer terrain from CTX and HiRISE stereo, seasonal pressure and dust storms, more regions, crewed-mission planning.</span><span class="L-ar"><b>التالي:</b> تضاريس أدق من ستيريو CTX وHiRISE، والضغط الموسمي والعواصف الغبارية، ومناطق أكثر، وتخطيط البعثات المأهولة.</span></li></ul></div>
+ <div class="box"><h3><span class="L-en">Limits, stated plainly</span><span class="L-ar">الحدود بوضوح</span></h3>
+  <ul><li><span class="L-en">No direct pressure, radiation or liquid-water measurement in Hellas: all computed.</span><span class="L-ar">لا قياس مباشر للضغط أو الإشعاع أو الماء السائل في هيلاس: كلها محسوبة.</span></li>
+  <li><span class="L-en">Mineral spectra cover only about 15% of the area; magnetite is an indirect indicator; life indices are rankings, not probabilities.</span><span class="L-ar">أطياف المعادن تغطي نحو 15% من المنطقة فقط؛ والماغنتيت مؤشر غير مباشر؛ ومؤشرات الحياة ترتيب لا احتمالات.</span></li>
+  <li><span class="L-en">Terrain at 200 m: small rocks come from statistics. Dust storms are not modelled.</span><span class="L-ar">التضاريس بدقة 200 م: الصخور الصغيرة من الإحصاء. والعواصف الغبارية غير محسوبة.</span></li></ul></div>
+</div>
+
+<div class="grid2" style="margin-top:22px" id="team">
+ <div class="box"><h3><span class="L-en">Team DexLab 2 · Jazan, Saudi Arabia · team 24</span><span class="L-ar">فريق DexLab 2 · جازان، المملكة العربية السعودية · الفريق 24</span></h3>
+  <ul><li><b>Fatma Ahmed Elsady</b> · <span class="L-en">team lead and scientific supervision; design, UX and testing</span><span class="L-ar">قائدة الفريق والإشراف العلمي؛ التصميم وتجربة المستخدم والاختبار</span></li>
+  <li><b>Hadi Harfoush</b> · <span class="L-en">video, voice-over and translation; design, UX and testing</span><span class="L-ar">الفيديو والتعليق الصوتي والترجمة؛ التصميم وتجربة المستخدم والاختبار</span></li>
+  <li><b>Lamar Alobaisy</b> · <span class="L-en">design, UX and testing</span><span class="L-ar">التصميم وتجربة المستخدم والاختبار</span></li></ul>
+  <div class="btns" style="margin-top:14px"><a class="btn" href="https://github.com/basilsltan62-del/Helas-recon" target="_blank">⌨ <span class="L-en">Source code on GitHub</span><span class="L-ar">الكود المصدري على GitHub</span></a></div></div>
+ <div class="box" id="ai"><h3><span class="L-en">Use of AI</span><span class="L-ar">استخدام الذكاء الاصطناعي</span></h3>
+  <p><span class="L-en">AI tool used: Claude (Anthropic). It helped write and debug the code and the data-preparation scripts, and helped draft the texts, translations and presentation materials. The team chose the challenge and the questions, made the design decisions, tested the tool across its versions and reviewed its numbers and texts. Every result in the tool is computed from NASA and partner data by the code in the repository.</span><span class="L-ar">أداة الذكاء الاصطناعي المستخدمة: Claude من Anthropic. ساعدت في كتابة الكود وسكربتات تجهيز البيانات وتصحيحها، وفي صياغة النصوص والترجمة ومواد العرض. واختار الفريق التحدي والأسئلة، واتخذ قرارات التصميم، واختبر الأداة عبر نسخها، وراجع أرقامها ونصوصها. وكل نتيجة في الأداة محسوبة من بيانات ناسا والبيانات الشريكة بالكود الموجود في المستودع.</span></p></div>
+</div>
+
+<div class="box" style="margin-top:22px"><h3><span class="L-en">References</span><span class="L-ar">المراجع</span></h3>
+<ol class="refs"><li>Fergason, R. L., Hare, T. M., &amp; Laura, J. (2018). HRSC and MOLA Blended Digital Elevation Model at 200 m v2. USGS Astrogeology Science Center. <a href="https://astrogeology.usgs.gov/search/map/mars_mgs_mola_mex_hrsc_blended_dem_global_200m" target="_blank">astrogeology.usgs.gov/search/map/mars_mgs_mola_mex_hrsc_blen</a></li><li>Fergason, R. L., Christensen, P. R., &amp; Kieffer, H. H. (2006). High-resolution thermal inertia derived from THEMIS. <i>JGR Planets</i>. doi:10.1029/2006JE002735 <a href="https://doi.org/10.1029/2006JE002735" target="_blank">doi.org/10.1029/2006JE002735</a></li><li>Dickson, J. L., et al. (2018). A global, blended CTX mosaic of Mars. Caltech Murray Lab. <a href="https://murray-lab.caltech.edu/CTX/" target="_blank">murray-lab.caltech.edu/CTX/</a></li><li>Morgan, G. A., et al. (2021). Availability of subsurface water-ice resources on Mars (SWIM). <i>Nature Astronomy</i>. doi:10.1038/s41550-020-01290-z <a href="https://doi.org/10.1038/s41550-020-01290-z" target="_blank">doi.org/10.1038/s41550-020-01290-z</a></li><li>Hassler, D. M., et al. (2014). Mars’ surface radiation environment measured with the MSL Curiosity rover. <i>Science</i>. doi:10.1126/science.1244797 <a href="https://doi.org/10.1126/science.1244797" target="_blank">doi.org/10.1126/science.1244797</a></li><li>Guo, J., et al. (2018). Dependence of the Martian radiation environment on atmospheric depth. <i>JGR Planets</i>. arXiv:1712.06987 <a href="https://arxiv.org/abs/1712.06987" target="_blank">arxiv.org/abs/1712.06987</a></li><li>NASA. Mars Fact Sheet (datum pressure, scale height, gravity). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" target="_blank">nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li><li>NASA PDS Atmospheres Node. Data Archive for Mars Landers (REMS, TWINS, MEDA, Phoenix MET, Pathfinder ASI/MET). <a href="https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/MARS/mars_lander.html" target="_blank">pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/</a></li><li>Tanaka, K. L., et al. (2014). Geologic map of Mars. USGS Scientific Investigations Map 3292, scale 1:20,000,000. <a href="https://doi.org/10.3133/sim3292" target="_blank">doi.org/10.3133/sim3292</a></li></ol></div>
+</div></section>
+
+<footer><div class="wrap"><span><b style="color:#fff">HELLAS RECON</b> · <span class="L-en">Team DexLab 2 · Jazan, Saudi Arabia · NASA Space Apps Challenge 2026</span><span class="L-ar">فريق DexLab 2 · جازان، المملكة العربية السعودية · تحدي ناسا Space Apps 2026</span></span><span><span class="L-en">Code: MIT · NASA data: public domain</span><span class="L-ar">الكود: MIT · بيانات ناسا: ملكية عامة</span></span></div></footer>
+
+<script>
+(function(){
+  var L='en',V='KCaB7Q8mnkQ';
+  try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')L=q;else{var s=localStorage.getItem('hrh-lang');if(s==='en'||s==='ar')L=s;}}catch(e){}
+  var img=document.getElementById('ytimg'),f=document.getElementById('ytf'),pl=document.getElementById('pl'),yl=document.getElementById('ytl');
+  function pick(v){V=v;f.hidden=true;f.removeAttribute('src');img.hidden=false;pl.style.display='';img.src='https://i.ytimg.com/vi/'+v+'/hqdefault.jpg';yl.href='https://youtu.be/'+v;
+    document.querySelectorAll('.vt button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});}
+  document.querySelectorAll('.vt button').forEach(function(b){b.onclick=function(){pick(b.dataset.v)}});
+  pl.onclick=function(){f.src='https://www.youtube-nocookie.com/embed/'+V+'?autoplay=1&rel=0';f.hidden=false;img.hidden=true;pl.style.display='none'};
+  function set(l){L=l;var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+    document.querySelectorAll('.lg button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+    document.querySelectorAll('[data-href]').forEach(function(a){a.href=a.dataset.href+'?lang='+l+(a.dataset.q?'&'+a.dataset.q:'')});
+    try{localStorage.setItem('hrh-lang',l)}catch(e){}}
+  document.querySelectorAll('.lg button').forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+  pick(V);set(L);
+})();
+</script>
+</body>
+</html>

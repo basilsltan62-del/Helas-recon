@@ -1,0 +1,6 @@
+lander,elevation_m,model_annual_mean_pa,measured_mean_pa,measured_min_pa,measured_max_pa,model_minus_measured_mean_pct,model_inside_measured_range,records,sols,solar_longitude_range_deg
+Curiosity,-4500,915,817,674,934,12.0,yes,4470,4470,0-360
+InSight,-2613,772,716,611,798,7.8,yes,932,932,0-360
+Perseverance,-2565,769,710,594,809,8.2,yes,1526,1526,0-360
+Phoenix,-4130,885,785,748,837,12.7,no,138,138,77-148
+Pathfinder,-3682,850,679,656,717,25.1,no,76,76,143-188
