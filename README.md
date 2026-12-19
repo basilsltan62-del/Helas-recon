@@ -86,7 +86,7 @@ Our simple model reads 8–13% high at four landers and falls inside the full me
 | Path | Content |
 |---|---|
 | `index.html` | project home: tool, videos and resources (English, with Arabic) |
-| `app/index.html` | the tool, one self-contained file (opens in English; Arabic from the ع button) |
+| `app/index.html` | Redirect to the DexLab registration and sign-in page |
 | `presentation.html` | animated presentation with Arabic/English toggle and the two videos |
 | `slides/`, `guide/` | the 7-slide deck and the user guide, English and Arabic (PDF) |
 | `validation/` | lander pressure check (CSV) |
