@@ -86,7 +86,7 @@ Our simple model reads 8–13% high at four landers and falls inside the full me
 | Path | Content |
 |---|---|
 | `index.html` | project home: tool, videos and resources (English, with Arabic) |
-| `app/index.html` | the tool, one self-contained file (opens in English; Arabic from the ع button) |
+| `app/index.html` | Redirect to the DexLab registration and sign-in page |
 | `presentation.html` | animated presentation with Arabic/English toggle and the two videos |
 | `slides/`, `guide/` | the 7-slide deck and the user guide, English and Arabic (PDF) |
 | `validation/` | lander pressure check (CSV) |
@@ -129,3 +129,7 @@ Code: MIT (see `LICENSE`). NASA data are in the public domain; images here are d
 ---
 
 **بالعربية:** HELLAS RECON خريطة قرار لحوض هيلاس على المريخ، مبنية على بيانات ناسا: الضغط والإشعاع والجليد والميل وطرق العربة، وورقة قرار (انطلق، راجِع، توقّف)، مع المصدر والقانون والتحقق وراء كل رقم. تعمل بالعربية والإنكليزية. فريق DexLab 2 · جازان، المملكة العربية السعودية.
+
+### Usage privacy
+
+The hosted tool sends DexLab an anonymous page-session ID, device category, referral category, demo status, visible time and interaction counts (including map use). The server records the time and approximate country. The usage log does not store raw IP addresses, names, email addresses, clicked coordinates or persistent device identifiers. An initial interaction sends an alert to the project administrator. Reports cover the last 30 days. Global Privacy Control and Do Not Track disable this measurement. Analytics failures do not block access. Downloading and opening the HTML offline does not send analytics.
